@@ -1,9 +1,2 @@
-// Owner: Rich. Replace this placeholder with the real page.
-export default function ReportLost() {
-  return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold">ReportLost</h1>
-      <p className="text-gray-500">Placeholder page. Owner: Rich</p>
-    </div>
-  )
-}
+﻿import ReportForm from '../components/ReportForm'
+export default function ReportLost() { return <ReportForm type="lost" /> }
