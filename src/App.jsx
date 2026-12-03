@@ -1,6 +1,7 @@
 // Owned by Trix. Nobody else edits this file.
 import { Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
+import Navbar from './components/Navbar'
 
 import Landing from './pages/Landing'
 import Login from './pages/Login'
@@ -27,34 +28,37 @@ const adminGuard = (page) => <ProtectedRoute adminOnly>{page}</ProtectedRoute>
 
 export default function App() {
   return (
-    <Routes>
-      {/* Public */}
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+    <>
+      <Navbar />
+      <Routes>
+        {/* Public */}
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-      {/* Logged in */}
-      <Route path="/dashboard" element={guard(<Dashboard />)} />
-      <Route path="/lost" element={guard(<LostList />)} />
-      <Route path="/found" element={guard(<FoundList />)} />
-      <Route path="/lost/new" element={guard(<ReportLost />)} />
-      <Route path="/found/new" element={guard(<ReportFound />)} />
-      <Route path="/lost/:id" element={guard(<LostDetails />)} />
-      <Route path="/found/:id" element={guard(<FoundDetails />)} />
-      <Route path="/my-posts" element={guard(<MyPosts />)} />
-      <Route path="/my-claims" element={guard(<MyClaims />)} />
-      <Route path="/notifications" element={guard(<Notifications />)} />
+        {/* Logged in */}
+        <Route path="/dashboard" element={guard(<Dashboard />)} />
+        <Route path="/lost" element={guard(<LostList />)} />
+        <Route path="/found" element={guard(<FoundList />)} />
+        <Route path="/lost/new" element={guard(<ReportLost />)} />
+        <Route path="/found/new" element={guard(<ReportFound />)} />
+        <Route path="/lost/:id" element={guard(<LostDetails />)} />
+        <Route path="/found/:id" element={guard(<FoundDetails />)} />
+        <Route path="/my-posts" element={guard(<MyPosts />)} />
+        <Route path="/my-claims" element={guard(<MyClaims />)} />
+        <Route path="/notifications" element={guard(<Notifications />)} />
 
-      {/* Admin only */}
-      <Route path="/admin" element={adminGuard(<AdminDashboard />)} />
-      <Route path="/admin/claims" element={adminGuard(<AdminClaims />)} />
-      <Route path="/admin/items" element={adminGuard(<AdminItems />)} />
-      <Route path="/admin/users" element={adminGuard(<AdminUsers />)} />
+        {/* Admin only */}
+        <Route path="/admin" element={adminGuard(<AdminDashboard />)} />
+        <Route path="/admin/claims" element={adminGuard(<AdminClaims />)} />
+        <Route path="/admin/items" element={adminGuard(<AdminItems />)} />
+        <Route path="/admin/users" element={adminGuard(<AdminUsers />)} />
 
-      {/* TEMPORARY test page, dev mode only. Remove before final deploy. */}
-      {import.meta.env.DEV && <Route path="/dev" element={<DevTools />} />}
+        {/* TEMPORARY test page, dev mode only. Remove before final deploy. */}
+        {import.meta.env.DEV && <Route path="/dev" element={<DevTools />} />}
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   )
 }
