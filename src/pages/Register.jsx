@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { PASSWORD_RULES, passwordProblems } from '../lib/passwordRules'
 import { Page, Field, Button, ErrorMessage, TextLink } from '../components/ui'
 
 export default function Register() {
@@ -18,7 +19,7 @@ export default function Register() {
     setError(null)
     const email = f.email.trim().toLowerCase()
     if (!email.endsWith('@ustp.edu.ph')) return setError('Use your USTP email, ending in @ustp.edu.ph.')
-    if (f.password.length < 8) return setError('Your password needs at least 8 characters.')
+    if (passwordProblems(f.password).length) return setError('Your password does not meet all the rules listed below it.')
     if (f.password !== f.confirm) return setError('The two passwords do not match.')
     setBusy(true)
     const { error } = await signUp({ email, password: f.password, fullName: f.fullName.trim(), studentId: f.studentId.trim() })
@@ -26,6 +27,7 @@ export default function Register() {
     if (!error) return setDone(true)
     const m = error.message ?? String(error)
     setError(/already/i.test(m) ? 'This email already has an account. Try logging in.'
+      : /password/i.test(m) ? 'This password is too weak. Follow the rules listed below the password box.'
       : /database error/i.test(m) ? 'That email or student ID could not be used. Check them and try again.' : m)
   }
 
@@ -48,7 +50,16 @@ export default function Register() {
         <Field label="Full name" required autoComplete="name" value={f.fullName} onChange={set('fullName')} />
         <Field label="Student ID" required value={f.studentId} onChange={set('studentId')} />
         <Field label="USTP email" type="email" required autoComplete="email" placeholder="name@ustp.edu.ph" value={f.email} onChange={set('email')} />
-        <Field label="Password" type="password" required autoComplete="new-password" hint="At least 8 characters." value={f.password} onChange={set('password')} />
+        <div>
+          <Field label="Password" type="password" required autoComplete="new-password" value={f.password} onChange={set('password')} />
+          <ul className="mt-2 space-y-0.5 text-xs">
+            {PASSWORD_RULES.map(r => (
+              <li key={r.id} className={r.test(f.password) ? 'text-green-700' : 'text-neutral-500'}>
+                {r.test(f.password) ? 'Done: ' : 'Needed: '}{r.label}
+              </li>
+            ))}
+          </ul>
+        </div>
         <Field label="Confirm password" type="password" required autoComplete="new-password" value={f.confirm} onChange={set('confirm')} />
         <ErrorMessage>{error}</ErrorMessage>
         <Button type="submit" disabled={busy} className="w-full">{busy ? 'Creating account...' : 'Create account'}</Button>

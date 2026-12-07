@@ -10,6 +10,8 @@ export default function AdminNav() {
       <NavLink to="/admin/claims" className={tab}>Claims</NavLink>
       <NavLink to="/admin/items" className={tab}>Items</NavLink>
       <NavLink to="/admin/users" className={tab}>Users</NavLink>
+      <NavLink to="/admin/audit" className={tab}>Audit log</NavLink>
     </nav>
   )
 }
+

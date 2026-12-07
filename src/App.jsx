@@ -1,4 +1,4 @@
-// Owned by Trix. Nobody else edits this file.
+﻿// Owned by Trix. Nobody else edits this file.
 import { Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import Navbar from './components/Navbar'
@@ -21,6 +21,7 @@ import AdminClaims from './pages/AdminClaims'
 import AdminItems from './pages/AdminItems'
 import AdminUsers from './pages/AdminUsers'
 import NotFound from './pages/NotFound'
+import AdminAudit from './pages/AdminAudit'
 import DevTools from './pages/DevTools' // TEMPORARY: remove before final deploy
 
 const guard = (page) => <ProtectedRoute>{page}</ProtectedRoute>
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/admin/claims" element={adminGuard(<AdminClaims />)} />
         <Route path="/admin/items" element={adminGuard(<AdminItems />)} />
         <Route path="/admin/users" element={adminGuard(<AdminUsers />)} />
+        <Route path="/admin/audit" element={adminGuard(<AdminAudit />)} />
 
         {/* TEMPORARY test page, dev mode only. Remove before final deploy. */}
         {import.meta.env.DEV && <Route path="/dev" element={<DevTools />} />}
