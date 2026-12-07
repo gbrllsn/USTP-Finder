@@ -1,5 +1,6 @@
 ﻿import { NavLink, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { logEvent } from '../services/security'
 
 const link = ({ isActive }) =>
   `text-sm ${isActive ? 'font-semibold text-blue-900' : 'text-neutral-600 hover:text-neutral-900'}`
@@ -8,6 +9,7 @@ const tab = ({ isActive }) =>
 
 export default function Navbar() {
   const { user, isAdmin, signOut } = useAuth()
+  const logout = async () => { await logEvent('logout'); await signOut() }
 
   return (
     <>
@@ -24,7 +26,7 @@ export default function Navbar() {
                 <NavLink to="/my-posts" className={link}>My posts</NavLink>
                 <NavLink to="/my-claims" className={link}>My claims</NavLink>
                 {isAdmin && <NavLink to="/admin" className={link}>Admin</NavLink>}
-                <button onClick={signOut} className="text-sm text-neutral-600 hover:text-neutral-900">
+                <button onClick={logout} className="text-sm text-neutral-600 hover:text-neutral-900">
                   Log out
                 </button>
               </>
@@ -41,7 +43,7 @@ export default function Navbar() {
             <Link to="/login" className="text-sm font-medium text-blue-900 md:hidden">Log in</Link>
           )}
           {user && (
-            <button onClick={signOut} className="text-sm text-neutral-600 md:hidden">Log out</button>
+            <button onClick={logout} className="text-sm text-neutral-600 md:hidden">Log out</button>
           )}
         </nav>
       </header>
@@ -57,3 +59,4 @@ export default function Navbar() {
     </>
   )
 }
+
