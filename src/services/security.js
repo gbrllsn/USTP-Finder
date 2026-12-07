@@ -31,3 +31,12 @@ export async function getClaimMessage(id) {
   const { data, error } = await supabase.rpc('get_claim_message', { p_claim_id: id })
   return { data, error: msg(error) }
 }
+
+export async function exportBackup() {
+  const { data, error } = await supabase.rpc('export_backup')
+  return { data, error: msg(error) }
+}
+export async function restoreBackup(backup) {
+  const { data, error } = await supabase.rpc('restore_backup', { p: backup })
+  return { data, error: msg(error) }
+}

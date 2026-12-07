@@ -11,7 +11,9 @@ export default function AdminNav() {
       <NavLink to="/admin/items" className={tab}>Items</NavLink>
       <NavLink to="/admin/users" className={tab}>Users</NavLink>
       <NavLink to="/admin/audit" className={tab}>Audit log</NavLink>
+      <NavLink to="/admin/backup" className={tab}>Backup</NavLink>
     </nav>
   )
 }
+
 

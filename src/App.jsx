@@ -22,6 +22,7 @@ import AdminItems from './pages/AdminItems'
 import AdminUsers from './pages/AdminUsers'
 import NotFound from './pages/NotFound'
 import AdminAudit from './pages/AdminAudit'
+import AdminBackup from './pages/AdminBackup'
 import DevTools from './pages/DevTools' // TEMPORARY: remove before final deploy
 
 const guard = (page) => <ProtectedRoute>{page}</ProtectedRoute>
@@ -55,6 +56,7 @@ export default function App() {
         <Route path="/admin/items" element={adminGuard(<AdminItems />)} />
         <Route path="/admin/users" element={adminGuard(<AdminUsers />)} />
         <Route path="/admin/audit" element={adminGuard(<AdminAudit />)} />
+        <Route path="/admin/backup" element={adminGuard(<AdminBackup />)} />
 
         {/* TEMPORARY test page, dev mode only. Remove before final deploy. */}
         {import.meta.env.DEV && <Route path="/dev" element={<DevTools />} />}
@@ -64,3 +66,4 @@ export default function App() {
     </>
   )
 }
+
