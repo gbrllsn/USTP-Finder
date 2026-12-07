@@ -26,3 +26,8 @@ export async function listAuditLogs({ action, page = 1, pageSize = 20 } = {}) {
   const { data, count, error } = await q.range(from, from + pageSize - 1)
   return { data: data ?? [], count: count ?? 0, error: msg(error) }
 }
+
+export async function getClaimMessage(id) {
+  const { data, error } = await supabase.rpc('get_claim_message', { p_claim_id: id })
+  return { data, error: msg(error) }
+}

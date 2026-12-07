@@ -3,6 +3,22 @@ import { getAllClaims, reviewClaim } from '../services/claims'
 import AdminNav from '../components/AdminNav'
 import { Page, Button, Spinner, ErrorMessage, EmptyState } from '../components/ui'
 
+import { getClaimMessage } from '../services/security'
+
+function ClaimMessage({ id, fallback }) {
+  const [text, setText] = useState(null)
+  useEffect(() => {
+    let ignore = false
+    getClaimMessage(id).then(res => { if (!ignore) setText(res.error ? fallback : res.data) })
+    return () => { ignore = true }
+  }, [id, fallback])
+  return (
+    <p className="mt-3 whitespace-pre-line rounded-lg bg-neutral-50 p-3 text-sm text-neutral-800">
+      {text ?? 'Decrypting...'}
+    </p>
+  )
+}
+
 const FILTERS = ['pending', 'approved', 'rejected', 'all']
 const BADGE = {
   pending: 'bg-amber-50 text-amber-900',
@@ -70,7 +86,7 @@ export default function AdminClaims() {
                 <p className="mt-1 text-sm text-neutral-600">
                   Claimed by {who.full_name || 'a student'}{who.email ? ` (${who.email})` : ''}
                 </p>
-                <p className="mt-3 whitespace-pre-line rounded-lg bg-neutral-50 p-3 text-sm text-neutral-800">{c.message}</p>
+                <ClaimMessage id={c.id} fallback={c.message} />
                 {c.status === 'pending' && (
                   <div className="mt-3 flex gap-2">
                     <Button disabled={busyId === c.id} onClick={() => decide(c, 'approved')}>Approve</Button>
@@ -85,3 +101,4 @@ export default function AdminClaims() {
     </Page>
   )
 }
+
