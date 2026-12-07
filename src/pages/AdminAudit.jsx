@@ -3,7 +3,7 @@ import { listAuditLogs } from '../services/security'
 import AdminNav from '../components/AdminNav'
 import { Page, Button, Select, Spinner, ErrorMessage, EmptyState } from '../components/ui'
 
-const ACTIONS = ['login', 'logout', 'login_failed', 'account_locked', 'insert', 'update', 'delete', 'role_change']
+const ACTIONS = ['login', 'logout', 'login_failed', 'account_locked', 'insert', 'update', 'delete', 'role_change', 'backup', 'restore']
 const PAGE_SIZE = 20
 
 export default function AdminAudit() {
@@ -74,3 +74,4 @@ export default function AdminAudit() {
     </Page>
   )
 }
+
