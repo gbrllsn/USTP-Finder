@@ -1,4 +1,4 @@
-﻿// Shared UI pieces. One accent color (navy) so the look stays calm and consistent.
+// Shared UI pieces. One accent color (navy) so the look stays calm and consistent.
 import { Link } from 'react-router-dom'
 
 export function Page({ children, narrow = false }) {
@@ -16,7 +16,7 @@ export function Button({ children, variant = 'primary', className = '', ...props
   }
   return (
     <button
-      className={`rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 disabled:opacity-50 ${styles[variant]} ${className}`}
+      className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 disabled:opacity-50 ${styles[variant]} ${className}`}
       {...props}
     >
       {children}
@@ -42,7 +42,7 @@ export function Select({ label, children, ...props }) {
     <label className="block">
       <span className="sr-only">{label}</span>
       <select
-        className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-900"
+        className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-3 text-base outline-none focus:border-blue-900"
         {...props}
       >
         {children}

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import * as lost from '../services/lostItems'
@@ -64,7 +64,7 @@ export default function Dashboard() {
       ) : posts.length === 0 ? (
         <p className="text-sm text-neutral-600">You have not posted anything yet.</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 md:grid-cols-2">
           {posts.map(p => (
             <li key={`${p._type}-${p.id}`}><ItemCard item={p} type={p._type} /></li>
           ))}
