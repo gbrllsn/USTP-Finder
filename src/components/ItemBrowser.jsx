@@ -1,4 +1,4 @@
-﻿// Shared list screen for LostList and FoundList. Pages only call services.
+// Shared list screen for LostList and FoundList. Pages only call services.
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as lost from '../services/lostItems'
@@ -90,7 +90,7 @@ export default function ItemBrowser({ type }) {
         />
       ) : (
         <>
-          <ul className="space-y-3">
+          <ul className="grid gap-3 md:grid-cols-2">
             {items.map(item => (
               <li key={item.id}><ItemCard item={item} type={type} /></li>
             ))}

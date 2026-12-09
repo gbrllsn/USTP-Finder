@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { getUnreadCount } from '../services/notifications'
 import { useAuth } from '../context/AuthContext'
@@ -33,7 +33,7 @@ export default function Navbar() {
           <Link to={user ? '/dashboard' : '/'} className="font-semibold text-blue-900">
             USTP Finder
           </Link>
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-5 md:flex">
             {user ? (
               <>
                 <NavLink to="/lost" className={link}>Lost</NavLink>
