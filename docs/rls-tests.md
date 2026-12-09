@@ -4,7 +4,7 @@ Run `docs/sql/04_rls_tests.sql` in the Supabase SQL Editor (after `02_sean_addit
 It signs in as a student, the admin, and a guest inside the database, tries each action, and prints PASS or FAIL.
 It uses only existing test accounts, builds its own `[RLSTEST]` rows and deletes them at the end. Nothing real is touched.
 
-**Result of the last run:** date: 2026-12-03  |  PASS: 35 / 35 (T35 fixed after the first run, see note)  |  FAIL: 0  |  run by: Sean
+**Result of the last run:** date: ____  |  PASS: __ / 46 (T36 to T46 are new, run again)  |  FAIL: __  |  run by: Sean
 
 | ID | Test | Should be | Result |
 |---|---|---|---|
@@ -43,6 +43,17 @@ It uses only existing test accounts, builds its own `[RLSTEST]` rows and deletes
 | T33 | admin reads all claims | Allowed | |
 | T34 | admin deletes a lost item | Allowed | |
 | T35 | admin approves: item claimed, claim approved, claimant notified | Allowed | |
+| T36 | student reads the audit log | Blocked | |
+| T37 | student writes a fake audit log row directly | Blocked | |
+| T38 | student edits the audit log | Blocked | |
+| T39 | student deletes audit log rows | Blocked | |
+| T40 | student reads the failed-login table | Blocked | |
+| T41 | student calls export_backup() | Blocked | |
+| T42 | guest calls export_backup() | Blocked | |
+| T43 | student calls restore_backup() | Blocked | |
+| T44 | guest calls restore_backup() | Blocked | |
+| T45 | admin reads the audit log | Allowed | |
+| T46 | admin can export a backup | Allowed | |
 
 ## Not covered here (UI level, Ram's `docs/security-tests.md`)
 - Guest or student opening `/admin` in the browser, Back button after logout, refresh while logged in
