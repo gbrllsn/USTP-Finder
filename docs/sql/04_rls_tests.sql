@@ -133,7 +133,7 @@ begin
   perform pg_temp.chk('T13 student creates a claim already "approved"', '^error:.*row-level security',
     pg_temp.try_as(v_s2, 'authenticated', format(
       'insert into public.claims (found_item_id,claimant_id,message,status) values (%L,%L,%L,''approved'')', v_keys, v_s2, 'give me the keys now')));
-  perform pg_temp.chk('T14 claim message too short (under 10)', '^error:.*(check constraint|violates)',
+  perform pg_temp.chk('T14 claim message too short (under 10)', '^error:.*(check constraint|violates|must be 10 to 1000)',
     pg_temp.try_as(v_s2, 'authenticated', format(
       'insert into public.claims (found_item_id,claimant_id,message) values (%L,%L,%L)', v_keys, v_s2, 'hi')));
   perform pg_temp.chk('T15 student claims as someone else (claimant_id spoof)', '^error:.*row-level security',
