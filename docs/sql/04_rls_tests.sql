@@ -2,7 +2,7 @@
 -- Run AFTER 01 and 02 (03 seed is NOT needed). Paste the WHOLE file into the Supabase SQL Editor and Run.
 -- It finds the admin (role = 'admin') and the first two students by itself, builds its own
 -- temporary '[RLSTEST]' rows, tests, then deletes them. Needs 1 admin + 2 students in profiles.
--- Result: a table of test, expected, actual, PASS/FAIL. Every FAIL goes to Sean (me) as a GitHub Issue.
+-- Result: a table of test, expected, actual, PASS/FAIL (46 tests). Every FAIL goes to Sean (me) as a GitHub Issue.
 -- Every test is rolled back; the temporary rows are deleted at the end. Test accounts only.
 -- Covers Ram's security tests 1-4, 5 and 13-ish at the database layer
 -- (UI-level tests like Back button, 5MB upload and /admin redirect are still Ram's job).
@@ -192,6 +192,30 @@ begin
   perform pg_temp.chk('T35 admin approves: item claimed, claim approved, claimant notified',
     '^item=claimed claim=approved reviewed_by_admin=t notif=1$',
     pg_temp.t_approve(v_admin, v_claim));
+
+  -- NEW (Dec 9): security features added by Trix (audit log, lockout table, backup, restore)
+  perform pg_temp.chk('T36 student reads the audit log', '^(ok rows=0|error:.*(permission denied|row-level security).*)$',
+    pg_temp.try_as(v_s2, 'authenticated', 'select 1 from public.audit_logs'));
+  perform pg_temp.chk('T37 student writes a fake audit log row directly', '^error:',
+    pg_temp.try_as(v_s2, 'authenticated', 'insert into public.audit_logs (action) values (''fake'')'));
+  perform pg_temp.chk('T38 student edits the audit log', '^(ok rows=0|error:.*(permission denied|row-level security).*)$',
+    pg_temp.try_as(v_s2, 'authenticated', 'update public.audit_logs set action = ''x'''));
+  perform pg_temp.chk('T39 student deletes audit log rows', '^(ok rows=0|error:.*(permission denied|row-level security).*)$',
+    pg_temp.try_as(v_s2, 'authenticated', 'delete from public.audit_logs'));
+  perform pg_temp.chk('T40 student reads the failed-login table', '^(ok rows=0|error:.*(permission denied|row-level security).*)$',
+    pg_temp.try_as(v_s2, 'authenticated', 'select 1 from public.login_attempts'));
+  perform pg_temp.chk('T41 student calls export_backup()', '^error:',
+    pg_temp.try_as(v_s2, 'authenticated', 'select public.export_backup()'));
+  perform pg_temp.chk('T42 guest calls export_backup()', '^error:',
+    pg_temp.try_as(null, 'anon', 'select public.export_backup()'));
+  perform pg_temp.chk('T43 student calls restore_backup()', '^error:',
+    pg_temp.try_as(v_s2, 'authenticated', 'select public.restore_backup(''{}''::jsonb)'));
+  perform pg_temp.chk('T44 guest calls restore_backup()', '^error:',
+    pg_temp.try_as(null, 'anon', 'select public.restore_backup(''{}''::jsonb)'));
+  perform pg_temp.chk('T45 admin reads the audit log', '^ok rows=[0-9]+$',
+    pg_temp.try_as(v_admin, 'authenticated', 'select 1 from public.audit_logs'));
+  perform pg_temp.chk('T46 admin can export a backup', '^ok rows=1$',
+    pg_temp.try_as(v_admin, 'authenticated', 'select public.export_backup()'));
 
   -- remove the temporary rows (claims go with the found items)
   delete from public.found_items  where title like '[RLSTEST]%';
