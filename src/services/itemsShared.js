@@ -77,8 +77,15 @@ export function makeItemService(cfg) {
     let query = supabase.from(cfg.table).select('*', { count: 'exact' })
 
     if (search && search.trim()) {
-      // Remove characters that would break the filter syntax.
-      const term = search.trim().replace(/[%,()*]/g, ' ')
+      // Keep only letters, numbers, spaces and a few safe symbols.
+      // Anything else (quotes, =, commas, brackets, %, _) could break the filter.
+      const term = search
+        .trim()
+        .replace(/[^\p{L}\p{N} .@#-]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 100)
+      if (!term) return { data: [], count: 0, error: null }
       query = query.or(`title.ilike.%${term}%,description.ilike.%${term}%`)
     }
     if (category) query = query.eq('category', category)
