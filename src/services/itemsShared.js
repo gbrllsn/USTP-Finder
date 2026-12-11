@@ -81,7 +81,7 @@ export function makeItemService(cfg) {
       // Anything else (quotes, =, commas, brackets, %, _) could break the filter.
       const term = search
         .trim()
-        .replace(/[^\p{L}\p{N} .@#-]/gu, ' ')
+        .replace(/[^\p{L}\p{N} ]/gu, ' ')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 100)
