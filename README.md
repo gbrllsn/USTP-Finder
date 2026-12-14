@@ -53,9 +53,8 @@ For testing only. No real student data is used.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | trix@ustp.edu.ph | Trix123 |
-| Student | sean@ustp.edu.ph | Sean123 |
-| Student | rich@ustp.edu.ph | Rich123 |
+| Admin | demo.admin@ustp.edu.ph | DemoAdmin#2026 |
+| Student | demo.student@ustp.edu.ph | DemoStudent#2026 |
 
 The system has two roles: admin and student (student is the standard user role). Accounts created before the password rules keep their old passwords. New sign-ups need 10 or more characters with upper case, lower case, a number and a symbol.
 

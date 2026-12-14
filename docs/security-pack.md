@@ -24,7 +24,7 @@ USTP-Finder enforces defense-in-depth security across authentication, Row Level 
   * **T01–T20 (Cross-Student Isolation):** Blocks unauthorized edits/deletes on lost and found items, direct claim approvals, privilege escalation to `admin`, owner column tampering, self-claims, duplicate claims, short claim messages (`< 10` characters), claimant spoofing, and notification tampering.
   * **T21–T25 (Guest & Storage Isolation):** Blocks unauthenticated read/RPC access and prevents cross-user storage bucket uploads.
   * **T26–T35 (Authorized Workflows):** Confirms valid student reads/writes and atomic admin claim approvals (`review_claim()`) with automated claimant notifications (`notify_claim_review()`).
-  * **T36–T46 (Audit, Lockout & Backup Controls):** Confirms `audit_logs` immutability and admin-only read access (72 rows verified on T45), `login_attempts` isolation, and admin-only execution of `export_backup()` and `restore_backup()`.
+  * **T36–T46 (Audit, Lockout & Backup Controls):** Confirms `audit_logs` immutability and admin-only read access (43 rows verified on T45), `login_attempts` isolation, and admin-only execution of `export_backup()` and `restore_backup()`.
 
 ---
 
@@ -43,7 +43,7 @@ USTP-Finder enforces defense-in-depth security across authentication, Row Level 
 
 ## 4. Live Database Functions & Triggers (`security_features_snapshot.sql`)
 
-All 10 security functions and 8 live triggers are documented in `docs/sql/security_features_snapshot.sql`:
+All 12 security functions and 8 live triggers are documented in `docs/sql/security_features_snapshot.sql`:
 
 | Trigger Name | Table | Event | Handler Function | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
